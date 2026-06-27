@@ -50,6 +50,23 @@ app.get('/posts', async (req,res)=>{
     }
 }); 
 
+//get post by id 
+app.get('/post/:id', async (req,res)=>{
+    try{
+        const {id} = req.params; 
+
+        const posts = await prisma.post.findUnique({
+            where:{id: parseInt(id)}
+        });
+        return res.status(200).json({
+            message: "Posts"+ id + "récupérés avec succès",
+            posts: posts
+        });
+    }catch(error){
+        return res.status(500).json({ error: "Erreur lors de la récupération des posts" });
+    }
+}); 
+
 
 // declaration ppir la mise a jour d'un post
 app.put('/post/:id', async (req,res)=>{
@@ -72,10 +89,12 @@ app.put('/post/:id', async (req,res)=>{
     }
 }); 
 
+
 // declaration pour la supprensiion d'un post 
 app.delete('/post/:id',async(req, res)=>{
-    const {id} = req.params;
+    const {id} = req.params; // on recupere l'id de la requete 
     try{
+        // suppression du post dont l'id eest l'id recupere
         await prisma.post.delete({
             where:{id:parseInt(id)}
         }); 
