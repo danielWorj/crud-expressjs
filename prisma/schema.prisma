@@ -13,3 +13,11 @@ model Post {
   content  String?
   createAt DateTime @default(now())
 }
+
+
+model Blog{
+  id Int @id @default(autoincrement())
+  title String 
+  description String?
+  createAt DateTime @default(now())
+}
